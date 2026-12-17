@@ -1,0 +1,32 @@
+﻿RESUMEN DE METRICAS - PRUEBA DE CARGA LOGIN (fakestoreapi.com)
+==================================================================
+Archivo JTL          : C:\Users\karl-\OneDrive\Documents\Examen-QA-performance\results\login-load-test.jtl
+Fecha de ejecucion   : 2026-12-17 06:30:43
+Total de peticiones  : 1212
+Duracion efectiva    : 60,12 s
+Throughput (TPS)     : 20,16
+
+Tiempos de respuesta (ms)
+  Promedio           : 308
+  Mediana (p50)      : 296
+  p90                : 313
+  p95                : 341
+  p99                : 489
+  Minimo             : 289
+  Maximo             : 1.103
+
+Errores
+  Peticiones fallidas: 0
+  Tasa de error      : 0,00 %
+  Codigos HTTP       : 201 x1212
+  Peticiones > 1500 ms: 0
+
+Estabilidad (peticiones por segundo)
+  Minimo/maximo por segundo: 6/26
+
+Evaluacion de criterios
+  TPS >= 20                  : CUMPLE  (20,16 TPS)
+  Tiempo de respuesta <= 1.5 s: CUMPLE  (maximo 1.103 ms, p99 489 ms)
+  Tasa de error < 3 %         : CUMPLE  (0,00 %)
+
+RESULTADO GLOBAL: LOS TRES CRITERIOS SE CUMPLEN

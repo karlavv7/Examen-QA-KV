@@ -1,0 +1,161 @@
+CONCLUSIONES
+EJERCICIO 1: PRUEBA DE CARGA DEL SERVICIO DE LOGIN
+
+Autora: Karla Vivas  
+Servicio evaluado: FakeStoreAPI – POST /auth/login
+
+ 1. Entorno de ejecución
+
+Para realizar la prueba de carga se utilizó Apache JMeter, con el objetivo de comprobar 
+cómo responde el servicio de login cuando varios usuarios realizan solicitudes al mismo tiempo.
+
+Las herramientas y condiciones utilizadas fueron las siguientes:
+
+- Apache JMeter: versión 5.6.3.
+- Java: OpenJDK Temurin 21.0.13.1 LTS.
+- Sistema operativo: Windows 11, utilizando PowerShell 5.1.
+- Duración de la prueba: 60 segundos.
+- Usuarios virtuales: 50, incorporados progresivamente durante los primeros 10 segundos.
+- Carga esperada: 20 peticiones por segundo (TPS).
+- Datos de prueba: archivo usuarios.csv con 5 credenciales proporcionadas para el ejercicio.
+- Servicio evaluado: https://fakestoreapi.com/auth/login.
+- Tipo de ejecución: modo no-GUI de JMeter.
+
+Al finalizar la prueba se generaron los archivos de resultados (.jtl), el reporte HTML de 
+JMeter y un archivo con el resumen de las métricas obtenidas.
+
+ 2. Resultados obtenidos
+
+Después de ejecutar la prueba, se obtuvieron los siguientes resultados:
+
+| Indicador | Resultado |
+| Total de peticiones | 1.212 |
+| Duración efectiva | 60,12 segundos |
+| Throughput real | 20,16 TPS |
+| Tiempo promedio de respuesta | 308 ms |
+| Mediana (p50) | 296 ms |
+| Percentil 90 (p90) | 313 ms |
+| Percentil 95 (p95) | 341 ms |
+| Percentil 99 (p99) | 489 ms |
+| Tiempo mínimo | 289 ms |
+| Tiempo máximo | 1.103 ms |
+| Desviación estándar | 57 ms |
+| Peticiones fallidas | 0 |
+| Porcentaje de errores | 0,00 % |
+| Respuestas HTTP | 201 Created (100 %) |
+| Peticiones superiores a 1.500 ms | 0 |
+| Tamaño promedio de respuesta | 799 bytes |
+
+ 3. Evaluación de los criterios del ejercicio
+
+Para determinar si el servicio tuvo un buen rendimiento, se revisaron los tres criterios solicitados en el ejercicio.
+
+3.1. Alcanzar al menos 20 peticiones por segundo
+
+El resultado obtenido fue de 20,16 peticiones por segundo, superando ligeramente el mínimo solicitado de 20 TPS.
+
+Durante la mayor parte de la prueba, el servicio mantuvo un ritmo cercano a las 20 peticiones por 
+segundo. Esto indica que pudo atender la cantidad de solicitudes esperada sin presentar problemas importantes de rendimiento.
+
+3.2. Tiempo de respuesta máximo de 1,5 segundos
+
+
+El tiempo máximo registrado fue de 1103 ms, mientras que el percentil 99 fue de 489 ms.
+
+Esto significa que incluso la petición más lenta respondió en menos de los 1.500 ms establecidos como 
+límite. Además, ninguna de las 1212 solicitudes superó ese tiempo.
+
+Por lo tanto, el servicio cumplió con el tiempo de respuesta solicitado.
+
+3.3. Porcentaje de errores menor al 3 %
+
+Durante toda la ejecución no se registraron peticiones fallidas, por lo que el porcentaje de errores fue del 0 %.
+
+También se verificó que las respuestas fueran correctas mediante las validaciones configuradas en JMeter:
+
+- Que el código HTTP estuviera dentro del rango 2xx.
+- Que la respuesta tuviera formato JSON.
+- Que el campo token estuviera presente y no estuviera vacío.
+- Que el tiempo de respuesta no superara los 1.500 ms.
+
+Todas las solicitudes pasaron estas validaciones, por lo que no se encontraron errores durante la prueba.
+
+Resultado general: Los tres criterios establecidos en el ejercicio fueron cumplidos.
+
+ 4. Análisis de los resultados y principales hallazgos
+
+Después de revisar las métricas obtenidas, se pueden destacar los siguientes puntos:
+
+4.1. Buen comportamiento en los tiempos de respuesta
+
+El servicio presentó tiempos de respuesta bastante estables. El promedio fue de 308 ms y la mediana de 296 ms, 
+lo que indica que la mayoría de las solicitudes se procesaron rápidamente.
+
+Además, el 76,9 % de las peticiones respondió en 300 ms o menos, mientras que el 95,5 % lo hizo en 400 ms o menos, el servicio pudo responder de manera rápida durante casi toda la ejecución.
+
+4.2. Mayor tiempo de respuesta al inicio de la prueba
+
+Se identificó que las solicitudes más lentas ocurrieron durante los primeros segundos, mientras los usuarios 
+virtuales se iban incorporando a la prueba. El tiempo máximo registrado fue de 1.103 ms. Sin embargo, estos valores no 
+volvieron a repetirse con la misma intensidad una vez que la prueba alcanzó un comportamiento más estable lo 
+que podría estar relacionado con el establecimiento de las primeras conexiones.
+
+4.3. Estabilidad durante la ejecución
+
+Al dividir los resultados en intervalos de 10 segundos, se observa que los tiempos de respuesta se mantuvieron 
+bastante similares.
+
+| Intervalo | Peticiones | Promedio | p95 | Máximo |
+| 0-10 s | 213 | 352 ms | 493 ms | 1.103 ms |
+| 10-20 s | 200 | 298 ms | 310 ms | 329 ms |
+| 20-30 s | 200 | 299 ms | 316 ms | 337 ms |
+| 30-40 s | 200 | 298 ms | 308 ms | 446 ms |
+| 40-50 s | 200 | 298 ms | 312 ms | 359 ms |
+| 50-60 s | 199 | 301 ms | 336 ms | 412 ms |
+
+Se observa que después de los primeros 10 segundos el promedio se mantuvo entre 298 y 301 ms.
+
+4.4. Comportamiento del throughput
+
+El throughput promedio fue de 20,16 TPS, cumpliendo con el objetivo de 20 peticiones por segundo. Durante el estado estable de la prueba, 
+el ritmo se mantuvo alrededor de ese valor. Las pequeñas variaciones que 
+aparecen por segundo no necesariamente representan problemas del servicio, ya que JMeter distribuye las solicitudes en intervalos de tiempo. 
+Por lo tanto, el resultado muestra que se pudo mantener el volumen de solicitudes esperado.
+
+4.5. Respuestas correctas del servicio
+
+Otro resultado importante es que las 1.212 solicitudes recibieron una respuesta HTTP 201 Created.
+
+Además, todas las respuestas contenían el token JWT esperado y no se encontraron respuestas vacías o con errores.
+
+Esto permite confirmar que, durante el escenario evaluado, el servicio no solamente respondió a las solicitudes, sino que 
+también entregó el resultado esperado para un inicio de sesión exitoso.
+
+4.6. Uso de las credenciales de prueba
+
+Para realizar la prueba se utilizaron cinco credenciales almacenadas en un archivo CSV, las cuales se fueron reutilizando durante las 1212 solicitudes.
+
+Todas fueron aceptadas por el servicio. No se incluyeron contraseñas incorrectas, debido a que el objetivo principal de este escenario fue medir el rendimiento del inicio de sesión exitoso.
+
+ 5. Conclusiones
+
+La prueba de carga tuvo resultados satisfactorios, ya que el servicio de login logró cumplir con los tres 
+criterios establecidos en el ejercicio.
+
+Se alcanzó un throughput de 20,16 peticiones por segundo, superando el mínimo solicitado. El tiempo máximo de respuesta fue de 1103 ms, 
+manteniéndose por debajo del límite de 1,5 segundos. Además, no se registraron solicitudes fallidas, por lo que la tasa de errores fue del 0 %. 
+También se pudo observar que los tiempos de respuesta se mantuvieron estables después de los primeros segundos de ejecución, sin presentar 
+una degradación progresiva del rendimiento. Se concluye que el servicio respondió correctamente ante la carga aplicada de 50 usuarios virtuales durante 60 segundos. Sin embargo, es importante aclarar que estos resultados corresponden únicamente al escenario probado. No significa que la API pueda soportar cualquier cantidad de usuarios o mantener el mismo rendimiento durante períodos más largos.
+
+ 6. Limitaciones y recomendaciones
+
+Aunque los resultados fueron positivos, existen algunos aspectos a mejorar:
+
+- Ampliar la duración de la prueba con ejecuciones más largas permitiría observar si el servicio mantiene el mismo rendimiento.
+- Probar con más usuarios virtuales para identificar en qué momento comienzan a subir los tiempos de respuesta o aparecen errores.
+- Repetir la prueba en diferentes horarios pues al tratarse de una API pública, su rendimiento puede variar dependiendo de la disponibilidad del servicio y de la cantidad de solicitudes que reciba de otros usuarios.
+- Revisar los tiempos de respuesta iniciales: sería conveniente observar nuevamente el comportamiento durante los primeros segundos, especialmente cuando se establecen las primeras conexiones.
+- Agregar pruebas con credenciales incorrectas permitirá comprobar cómo responde el servicio cuando un usuario intenta iniciar sesión con datos inválidos.
+- Realizar varias ejecuciones para poder comparar los resultados y ver si el comportamiento obtenido es constante ya que no depende de una única ejecución.
+
+Finalmente, se debe tener en cuenta que la prueba se realizó desde una sola computadora y utilizando una red doméstica. Por esta razón, los resultados permiten evaluar el comportamiento del servicio bajo las condiciones utilizadas, pero no determinar su capacidad máxima real.
