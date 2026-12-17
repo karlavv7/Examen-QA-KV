@@ -1,0 +1,10 @@
+# Logs y temporales de JMeter / sistema
+jmeter.log
+*.tmp
+*.bak
+backups/
+.DS_Store
+Thumbs.db
+
+# Java y JMeter descargados automaticamente por run-test.ps1
+tools/
