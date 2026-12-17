@@ -1,0 +1,61 @@
+CONCLUSIONES - EXAMEN QA AUTOMATIZACION E2E (DEMOBLAZE)
+
+Autora: Karla Vivas
+Sitio de prueba: https://www.demoblaze.com/
+
+Stack: Serenity BDD 5.3.8 + Screenplay + Cucumber 7.34.2 + Maven
+
+1. RESULTADO DE LA AUTOMATIZACIÓN
+
+Se automatizó el flujo completo de compra:
+
+- Ingresar a la tienda.
+- Agregar dos productos al carrito.
+- Visualizar del carrito y validar de que aparezcan los dos productos del caso.
+- Completar el formulario de compra (Name, Country, City, Credit card, Month, Year).
+- Confirmar la compra y validar del mensaje "Thank you for your purchase!" junto con los datos del comprador (nombre y tarjeta).
+
+La ejecución se realizó con dos casos (CP-01 y CP-02) desde un archivo CSV:
+2 escenarios ejecutados, 0 fallos, 0 errores.
+
+2. HALLAZGOS FUNCIONALES DEL SITIO
+
+- El flujo no exige iniciar sesión.
+- Los productos no vienen en el HTML inicial, sino desde un servicio del sitio y hay que esperar a que carguen antes de interactuar.
+- Se requiere abrir cada producto para poder agregarlo al carrito.
+- Al agregar un producto aparece un alert de JavaScript ("Product added") que bloquea el flujo si no se acepta. Se creó la interacción 
+AceptarAlerta para esperarla y aceptarla.
+- El carrito compartido, en cierto punto esperar solo la primera fila dio lecturas incompletas (se llegó a ver 1 fila cuando ya se habían 
+agregado 2 productos). Por eso se espera y valida la presencia de los dos productos sin exigir 
+un número fijo de filas. Además, ejecutar escenarios en paralelo sobre el mismo carrito puede generar falsos negativos.
+- El formulario de compra se abre en un modal con animación y el cierre muestra un modal SweetAlert, por lo que, 
+es necesario esperar la visibilidad de #name antes de escribir y esperar la confirmación final.
+- El resumen final muestra ID de orden, monto total, tarjeta, nombre y fecha. Se validó el mensaje y los datos 
+del comprador.
+
+3. HALLAZGOS TÉCNICOS
+
+- Separación de responsabilidades con Screenplay:
+
+  * Tasks: acciones del flujo (agregar producto, visualizar carrito, completar formulario, finalizar compra).
+  * Interactions: acciones de bajo nivel, como aceptar la alerta del navegador.
+  * User interfaces: localizadores centralizados.
+  * Questions: consultas para las aserciones.
+  * Models / Data: modelo Compra y lectura de datos desde CSV.
+
+- Usar Target con {0} evitó duplicar localizadores por producto.
+- Usar esperas explícitas redujo la inestabilidad propia de un sitio asíncrono.
+- El Scenario Outline con Examples y lectura de CSV permite agregar nuevos casos sin modificar el código.
+- Se priorizaron selectores como id, clases y texto normalizado en lugar de XPath absolutos.
+
+4. RECOMENDACIONES Y MEJORAS PENDIENTES
+
+- Se recomienda evitar ejecutar en paralelo escenarios que compartan carrito y limpiar el carrito antes de cada caso.
+- Mantener los localizadores en userinterfaces y revisar el sitio periódicamente, ya que es un entorno público que se puede modificar sin avisar.
+- Como mejora futura, conviene validar el total del carrito frente al monto de confirmación y sumar un escenario negativo con campos vacíos.
+
+5. CIERRE
+
+El flujo se automatizó de forma estable, lo que más costo del ejercicio fue lidiar con la asincronía de Demoblaze que te obliga a esperar, 
+por lo que, el uso de esperas explícitas y validaciones más flexibles en vez de depender de un número fijo de filas te permite manejar esas limitaciones. 
+Por otro lado, el enfoque con Screenplay y el uso de csv dejó una suite clara y mantenible
