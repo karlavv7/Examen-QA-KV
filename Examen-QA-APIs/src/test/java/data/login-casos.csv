@@ -1,0 +1,3 @@
+caso,claveRegistro,claveLogin,campo,esperado
+correcto,ClaveCorrecta1,ClaveCorrecta1,cuerpo,Auth_token: <base64>
+incorrecto,ClaveCorrecta1,ClaveEquivocada1,mensajeError,Wrong password.

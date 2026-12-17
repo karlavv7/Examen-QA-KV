@@ -1,0 +1,92 @@
+CONCLUSIONES Y HALLAZGOS
+EXAMEN QA APIs (DEMOBLAZE)
+Karla Vivas
+ Herramienta: Karate 1.4.1 + JUnit 5 + Gradle 9.3.1
+
+1. RESULTADO GENERAL
+
+Se automatizaron y ejecutaron los 4 casos indicados para /signup y
+/login de DemoBlaze (https://api.demoblaze.com), usando Scenario
+Outline conectado a archivos CSV:
+
+  Caso 1. Crear un usuario nuevo (/signup) ................ EXITOSO
+  Caso 2. Intentar crear un usuario ya existente (/signup)  EXITOSO
+  Caso 3. Login con usuario y clave correctos (/login) .... EXITOSO
+  Caso 4. Login con clave incorrecta (/login) ............. EXITOSO
+
+  Total: 4 escenarios, 4 exitosos, 0 fallidos.
+  Reportes generados en:
+    - build/karate-reports/karate-summary.html
+    - build/karate-reports/features.signup.html
+    - build/karate-reports/features.login.html
+
+2. QUE RESPONDIO LA API EN CADA CASO
+
+La API recibe y devuelve:
+
+Caso 1 - Registro de usuario nuevo
+  Envio     : POST /signup
+              {"username":"karate_qa_nuevo_<timestamp>_<random>","password":"ClaveCorrecta1"}
+  Respuesta : HTTP 200 | Cuerpo: "" (cadena JSON vacia)
+
+Caso 2 - Registro de usuario que ya existe
+  Envio     : POST /signup (mismo usuario y clave por segunda vez)
+  Respuesta : HTTP 200 | Cuerpo: {"errorMessage":"This user already exist."}
+
+Caso 3 - Login correcto
+  Envio     : POST /login
+              {"username":"karate_qa_correcto_<timestamp>_<random>","password":"ClaveCorrecta1"}
+  Respuesta : HTTP 200 | Cuerpo: "Auth_token: <base64>"
+
+Caso 4 - Login con contrasena incorrecta
+  Envio     : POST /login
+              {"username":"karate_qa_incorrecto_<timestamp>_<random>","password":"ClaveEquivocada1"}
+  Respuesta : HTTP 200 | Cuerpo: {"errorMessage":"Wrong password."}
+
+
+3. HALLAZGOS
+
+- Todo responde HTTP 200, incluso los errores
+   Tanto "This user already exist." como "Wrong password." devuelven
+   status 200 en vez de 409 o 401. Eso obliga a revisar siempre el
+   cuerpo del JSON para saber si la peticion funciono o fallo.
+
+- Se intuye que usuarios existen 
+   - Si la clave esta mal: {"errorMessage":"Wrong password."}
+   - Si el usuario no existe: {"errorMessage":"User does not exist."}
+   Lo ideal seria un mensaje generico como "Usuario o clave invalidos" como buena práctica.
+
+- Obliga a mandar la cabecera Origin
+   Si no mandas "Origin: https://www.demoblaze.com", el servidor
+   responde HTTP 400 Bad Request. Debe configurarse en
+   karate-config.js.
+
+- Validaciones flojas en campos vacios o faltantes
+   - Signup sin password o sin username: HTTP 200 con error de
+     parametro faltante.
+   - Signup con password vacio (""): HTTP 200 y cuerpo "" -> deja
+     crear usuarios sin contrasena.
+   - Signup o login con username vacio (""): HTTP 500 (error interno
+     del servidor en HTML).
+   - Login sin campo password: HTTP 200 pero el mensaje solo dice
+     "Bad parameter, missing username".
+   - Login con password vacio para un usuario existente: devuelve
+     {"errorMessage":"Wrong password."}.
+
+- Estabilidad del ambiente demo
+   Cuando se manda peticiones al mismo tiempo, /signup a veces
+   tiraba error 502 Bad Gateway. Por lo cual se colocó un solo hilo (threads = 1) 
+   y poniendo reintentos (hasta 3 intentos) solo para errores 502, 503 y 504.
+
+4. CONCLUSIONES
+
+- Karate fue muy practico para automatizar APIs REST
+  se entiende bien en Gherkin y saca reportes HTML muy completos, permitió cumplir
+  los 4 casos
+- DemoBlaze devuelve HTTP 200 para errores
+  de negocio por eso en los tests se debe validar tanto el status como el
+  texto exacto de la respuesta.
+
+Alcance: estas pruebas corren contra el ambiente publico de demo y
+  cubren solo los 4 casos funcionales pedidos (sin pruebas de carga,
+  seguridad ni concurrencia).
