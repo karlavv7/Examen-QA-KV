@@ -7,7 +7,7 @@ Este proyecto automatiza pruebas de los servicios de registro (signup)
 e inicio de sesion (login) de la tienda de practica DemoBlaze
 (https://api.demoblaze.com).
 
-Se armo con:
+Se utilizó con:
 - Java 21
 - Karate 1.4.1
 - Gradle 9.3.1 (ya trae el wrapper incluido, no hay que instalarlo)
@@ -18,34 +18,14 @@ Se cubren exactamente los 4 casos que pedia el examen:
   3. Iniciar sesion con usuario y contrasena correctos (/login)
   4. Iniciar sesion con contrasena incorrecta (/login)
 
-Para no repetir codigo, use 2 archivos .feature (uno para signup y
-otro para login) con Scenario Outline leyendo los datos desde archivos
-CSV. En total corren 4 escenarios.
-
-Sobre el idioma:
-Todo lo que pude escribir en espanol esta en espanol (nombres de los
-casos, variables, columnas de los CSV, comentarios y esta guia). Deje
-en ingles solo lo que exige la herramienta o la API:
-- Carpetas y archivos estandar: features, helpers, data, runners,
-  RunAllTests.java, baseUrl, etc.
-- Palabras clave de Karate/Gherkin (Feature, Scenario Outline, Given,
-  When, Then, And, Examples, read), porque el motor solo las entiende
-  en ingles.
-- Nombres de campos y mensajes exactos que devuelve la API (username,
-  password, errorMessage, "This user already exist.", "Wrong password."
-  y el prefijo "Auth_token: ").
-
-
 2. QUE NECESITAS PARA CORRERLO
 
-- Tener instalado JDK 21 (importante: Karate 1.4.x usa GraalJS 22.3,
-  que no funciona con Java 22 ni superiores; el build ya fuerza Java 21).
+- Tener instalado JDK 21
 - Tener internet, porque las pruebas le pegan a la API publica de
   DemoBlaze.
 
 Ejecuta:
 .\gradlew.bat clean test o ./gradlew.bat clean test
-
 
 3. COMO ESTA ORGANIZADO EL PROYECTO
 
