@@ -33,7 +33,7 @@ COMO EJECUTAR LAS PRUEBAS
 
 Desde la raíz del proyecto, ejecuta:
 
-  .\mvnw.cmd clean verify
+  .\mvnw.cmd clean verify o ./mvnw.cmd clean verify
 
 REPORTES
 
