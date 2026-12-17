@@ -34,11 +34,11 @@ COMO EJECUTAR LAS PRUEBAS
 Desde la raíz del proyecto, ejecuta:
 
   .\mvnw.cmd clean verify o ./mvnw.cmd clean verify
+  .\mvnw.cmd clean verify o ./mvnw.cmd clean verify
 
 REPORTES
 
 Al finalizar la ejecución, los reportes generados se muestran en el directorio target/:
 
 - Reporte de Serenity: target/site/serenity/index.html
-- Reportes de Cucumber y JUnit/Failsafe: dentro de target/site/serenity/ y target/surefire-reports/ 
-o target/failsafe-reports/ (según configuracion del pom.xml).
+- Reporte de Cucumber: target/cucumber-reports/cucumber.html
